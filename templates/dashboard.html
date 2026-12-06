@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">SECURE DOCUMENT MANAGEMENT</p>
+        <h1>Welcome to TrustVault!</h1>
+        <p class="dashboard-subtitle">
+            Manage your documents and control who can access them.
+        </p>
+    </div>
+
+    <a href="{{ url_for('documents.upload_document') }}"
+       class="primary-btn dashboard-upload-btn">
+        + Upload Document
+    </a>
+</section>
+
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <h3>My Documents</h3>
+        <p class="stat-number">--</p>
+        <span>Your uploaded files</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🤝</div>
+        <h3>Shared With Me</h3>
+        <p class="stat-number">--</p>
+        <span>Files shared by others</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🔐</div>
+        <h3>Security Status</h3>
+        <p class="security-status">Protected</p>
+        <span>Private access control</span>
+    </div>
+
+</section>
+
+<section class="dashboard-content">
+
+    <div class="dashboard-panel">
+        <h2>My Documents</h2>
+        <p>
+            Upload, organize and manage your private documents.
+        </p>
+        <a href="{{ url_for('documents.my_documents') }}"
+           class="text-link">
+            View My Documents →
+        </a>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Shared With Me</h2>
+        <p>
+            Access documents that other registered users have shared with you.
+        </p>
+        <a href="{{ url_for('documents.shared_documents') }}"
+           class="text-link">
+            View Shared Documents →
+        </a>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Access Control</h2>
+        <p>
+            Manage document permissions and revoke access whenever required.
+        </p>
+        <span class="feature-label">Owner-controlled permissions</span>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Security Audit</h2>
+        <p>
+            Track important activities such as uploads, sharing and document access.
+        </p>
+        <span class="feature-label">Tamper-evident activity tracking</span>
+    </div>
+
+</section>
+
+{% endblock %}

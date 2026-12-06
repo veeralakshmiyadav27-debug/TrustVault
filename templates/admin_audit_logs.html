@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Audit Logs | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">TRUSTVAULT SECURITY</p>
+        <h1>Complete Audit History</h1>
+        <p class="dashboard-subtitle">
+            Monitor security events across the platform.
+        </p>
+    </div>
+</section>
+
+<section class="documents-container">
+
+    <div class="dashboard-header">
+        <h2>Audit Chain Verification</h2>
+
+        <span class="document-status">
+            {% if chain_valid %}
+                Verified
+            {% else %}
+                Integrity Warning
+            {% endif %}
+        </span>
+    </div>
+
+    <h2>Security Events</h2>
+
+    {% if logs %}
+        <div class="documents-list">
+
+            {% for log in logs %}
+                <div class="document-card">
+
+                    <div class="document-icon">🔐</div>
+
+                    <div class="document-info">
+                        <h3>{{ log.action }}</h3>
+                        <p>Event ID: {{ log.id }}</p>
+                        <p>Actor ID: {{ log.actor_id or "System" }}</p>
+                        <p>Document ID: {{ log.document_id or "N/A" }}</p>
+                        <p>Details: {{ log.details or "N/A" }}</p>
+                        <p>Timestamp: {{ log.timestamp }}</p>
+                        <p>Previous Hash: {{ log.previous_hash or "GENESIS" }}</p>
+                        <p>Current Hash: {{ log.current_hash }}</p>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No Audit Events</h2>
+            <p>Security activities will appear here.</p>
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+        Back to Admin Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

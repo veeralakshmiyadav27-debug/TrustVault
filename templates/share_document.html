@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}Share Document | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">ACCESS MANAGEMENT</p>
+        <h1>Share Document</h1>
+        <p class="dashboard-subtitle">
+            Give another registered user controlled access to your document.
+        </p>
+    </div>
+</section>
+
+<section class="upload-section">
+
+    <div class="upload-card">
+
+        <div class="upload-icon">🤝</div>
+
+        <h2>{{ document.original_filename }}</h2>
+
+        <p class="upload-description">
+            Choose a registered user and select their permission level.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('documents.share_document', document_id=document.id) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label for="recipient_email">Recipient Email Address</label>
+
+                <input
+                    type="email"
+                    id="recipient_email"
+                    name="recipient_email"
+                    placeholder="Enter registered user's email"
+                    maxlength="120"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="permission">Access Permission</label>
+
+                <select
+                    id="permission"
+                    name="permission"
+                    required>
+
+                    <option value="">Select permission</option>
+                    <option value="view">View Only</option>
+                    <option value="download">Download Only</option>
+
+                </select>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Share Securely
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('documents.my_documents') }}"
+           class="back-link">
+            ← Back to My Documents
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

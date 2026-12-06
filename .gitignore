@@ -1,0 +1,21 @@
+
+# Environment secrets
+.env
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Private uploaded documents
+private_uploads/*
+!private_uploads/.gitkeep
+
+# Test cache
+.pytest_cache/
+
+# IDE
+.vscode/

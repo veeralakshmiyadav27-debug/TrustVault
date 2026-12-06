@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shared With Me | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">DOCUMENT ACCESS</p>
+        <h1>Shared With Me</h1>
+        <p class="dashboard-subtitle">
+            Documents that other users have securely shared with you.
+        </p>
+    </div>
+</section>
+
+
+<section class="documents-container">
+
+    {% if shared_documents %}
+
+        <div class="documents-list">
+
+            {% for item in shared_documents %}
+
+                <div class="document-card">
+
+                    <div class="document-icon">📄</div>
+
+                    <div class="document-info">
+
+                        <h3>{{ item.document.original_filename }}</h3>
+
+                        <p>
+                            Shared by: {{ item.document.owner.username }}
+                        </p>
+
+                        <p>
+                            Shared on:
+                            {{ item.shared_at.strftime('%d %b %Y, %I:%M %p') }}
+                        </p>
+
+                        <span class="document-status">
+                            {{ item.permission|capitalize }} Access
+                        </span>
+
+                    </div>
+
+
+                    <div class="document-actions">
+
+                        {% if item.permission == "view" %}
+
+                            <a href="{{ url_for('documents.view_document', document_id=item.document.id) }}"
+                               class="primary-btn">
+                                View Document
+                            </a>
+
+                        {% elif item.permission == "download" %}
+
+                            <a href="{{ url_for('documents.download_document', document_id=item.document.id) }}"
+                               class="primary-btn">
+                                Download Document
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">🤝</div>
+
+            <h2>No Shared Documents</h2>
+
+            <p>
+                Nobody has shared any documents with you yet.
+                Shared documents will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

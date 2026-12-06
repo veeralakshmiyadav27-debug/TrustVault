@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}Security Audit Logs | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">SECURITY MONITORING</p>
+        <h1>Security Audit Logs</h1>
+        <p class="dashboard-subtitle">
+            Track document activity and monitor security events.
+        </p>
+    </div>
+</section>
+
+<section class="documents-container">
+
+    <div class="document-card">
+        <div class="document-icon">🛡️</div>
+        <div class="document-info">
+            <h3>Audit Chain Integrity</h3>
+
+            {% if chain_valid %}
+                <span class="document-status">
+                    Verified — No chain tampering detected
+                </span>
+            {% else %}
+                <span class="document-status">
+                    Warning — Audit chain integrity check failed
+                </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <br>
+
+    {% if logs %}
+        <div class="documents-list">
+
+            {% for log in logs %}
+                <div class="document-card">
+
+                    <div class="document-icon">📋</div>
+
+                    <div class="document-info">
+
+                        <h3>{{ log.action|replace('_', ' ')|title }}</h3>
+
+                        <p>
+                            User ID:
+                            {{ log.actor_id if log.actor_id else "System" }}
+                        </p>
+
+                        <p>
+                            Document ID:
+                            {{ log.document_id if log.document_id else "N/A" }}
+                        </p>
+
+                        <p>
+                            Details:
+                            {{ log.details or "No additional details" }}
+                        </p>
+
+                        <p>
+                            Date:
+                            {{ log.timestamp.strftime("%d %b %Y, %I:%M:%S %p") }}
+                        </p>
+
+                        <p>
+                            Audit Hash:
+                            <span class="hash-text">
+                                {{ log.current_hash }}
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">📑</div>
+            <h2>No Audit Events Yet</h2>
+            <p>
+                Document activities and security events will appear here.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

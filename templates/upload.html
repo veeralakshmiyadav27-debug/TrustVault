@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload Document | TrustVault{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">DOCUMENT MANAGEMENT</p>
+        <h1>Upload Document</h1>
+        <p class="dashboard-subtitle">
+            Securely store your documents in your private vault.
+        </p>
+    </div>
+</section>
+
+<section class="upload-section">
+
+    <div class="upload-card">
+
+        <div class="upload-icon">📁</div>
+
+        <h2>Select Your Document</h2>
+
+        <p class="upload-description">
+            Choose a document from your device to upload securely.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('documents.upload_document') }}"
+              enctype="multipart/form-data">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="file-input-container">
+                <label for="document">Choose File</label>
+
+                <input
+                    type="file"
+                    id="document"
+                    name="document"
+                    accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.xlsx"
+                    required>
+            </div>
+
+            <p class="upload-hint">
+                Allowed formats: PDF, DOC, DOCX, TXT, PNG, JPG, JPEG and XLSX.
+                Maximum size: 10 MB.
+            </p>
+
+            <button type="submit" class="primary-btn">
+                Upload Securely
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
