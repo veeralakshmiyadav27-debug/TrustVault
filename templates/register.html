@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}Create Account | TrustVault{% endblock %}
+{% block title %}Create Account | DocuFlow{% endblock %}
 
 {% block content %}
 
@@ -9,12 +9,12 @@
 
     <div class="auth-card">
 
-        <div class="auth-icon">🛡️</div>
+        <div class="auth-icon">📂</div>
 
-        <h1>Create Your Account</h1>
+        <h1>Join DocuFlow</h1>
 
         <p class="auth-subtitle">
-            Join TrustVault and keep your documents secure.
+            Create your account and start managing documents with your team.
         </p>
 
         <form method="POST" action="{{ url_for('auth.register') }}">
@@ -60,14 +60,14 @@
             </div>
 
             <button type="submit" class="primary-btn">
-                Create Secure Account
+                Create DocuFlow Account
             </button>
 
         </form>
 
         <p class="auth-switch">
             Already have an account?
-            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.login') }}">Sign In</a>
         </p>
 
     </div>

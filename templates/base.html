@@ -4,43 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}TrustVault{% endblock %}</title>
+
+    <title>{% block title %}DocuFlow{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
 <header class="navbar">
     <div class="nav-container">
 
         <a href="{{ url_for('index') }}" class="logo">
-            🔐 TrustVault
+            📂 DocuFlow
         </a>
 
         <nav class="nav-links">
 
             {% if current_user.is_authenticated %}
 
-                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('dashboard') }}">Overview</a>
                 <a href="{{ url_for('documents.upload_document') }}">Upload</a>
-                <a href="{{ url_for('documents.my_documents') }}">My Documents</a>
-                <a href="{{ url_for('documents.shared_documents') }}">Shared With Me</a>
-                <a href="{{ url_for('documents.manage_access') }}">Manage Access</a>
-                <a href="{{ url_for('audit.audit_logs') }}">Audit Logs</a>
+                <a href="{{ url_for('documents.my_documents') }}">My Workspace</a>
+                <a href="{{ url_for('documents.shared_documents') }}">Shared Files</a>
+                <a href="{{ url_for('documents.manage_access') }}">Team Access</a>
+                <a href="{{ url_for('audit.audit_logs') }}">Activity History</a>
 
                 {% if current_user.is_admin %}
-                    <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
-                    <a href="{{ url_for('admin.audit_logs') }}">Admin Audit Logs</a>
+                    <a href="{{ url_for('admin.dashboard') }}">Admin Panel</a>
+                    <a href="{{ url_for('admin.audit_logs') }}">System Logs</a>
                 {% endif %}
 
                 <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="logout-btn">Logout</button>
+                    <button type="submit" class="logout-btn">Sign Out</button>
                 </form>
 
             {% else %}
 
-                <a href="{{ url_for('auth.login') }}">Login</a>
-                <a href="{{ url_for('auth.register') }}">Register</a>
+                <a href="{{ url_for('auth.login') }}">Sign In</a>
+                <a href="{{ url_for('auth.register') }}">Get Started</a>
 
             {% endif %}
 
@@ -67,7 +70,7 @@
 </main>
 
 <footer class="footer">
-    <p>© 2026 TrustVault | Secure Document Sharing System</p>
+    <p>© 2026 DocuFlow | Document Workflow & Collaboration Platform</p>
 </footer>
 
 </body>
